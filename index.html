@@ -1,0 +1,239 @@
+
+
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schéma Force Électrostatique</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .schema {
+            position: relative;
+            height: 400px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: #f9f9f9;
+            margin: 20px 0;
+        }
+        .particle {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .electron {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .proton {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .particle-label {
+            font-size: 11px;
+            margin-top: 3px;
+            font-weight: normal;
+        }
+        .arrow {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 120px;
+        }
+        .arrow-line {
+            width: 3px;
+            height: 210px;
+            background: #e74c3c;
+            margin: 0 auto;
+            position: relative;
+        }
+        .arrow-head {
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-top: 20px solid #e74c3c;
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .force-label {
+            position: absolute;
+            right: -120px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(231, 76, 60, 0.3);
+        }
+        .info-box {
+            background: #f0f8ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .info-box h3 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 16px;
+        }
+        .info-box ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+        .info-box li {
+            margin: 8px 0;
+            color: #555;
+            font-size: 14px;
+        }
+        .scale-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            color: #856404;
+        }
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+        .legend-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        .electron-color {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .proton-color {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ Force Électrostatique F⃗ₑ</h1>
+        <p class="subtitle">Atome d'hydrogène</p>
+
+```
+    <div class="schema">
+        <div class="particle electron">
+            <div>e⁻</div>
+            <div class="particle-label">Électron</div>
+        </div>
+        
+        <div class="arrow">
+            <div class="arrow-line">
+                <div class="arrow-head"></div>
+            </div>
+            <div class="force-label">
+                F⃗ₑ = 8,2 × 10⁻⁸ N<br>
+                <small>(Flèche: 8,2 cm)</small>
+            </div>
+        </div>
+        
+        <div class="particle proton">
+            <div>p⁺</div>
+            <div class="particle-label">Proton</div>
+        </div>
+    </div>
+
+    <div class="scale-info">
+        📏 Échelle: 1 cm ↔ 10⁻⁸ N
+    </div>
+
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-circle electron-color"></div>
+            <span>Charge négative (-)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-circle proton-color"></div>
+            <span>Charge positive (+)</span>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3>📌 Caractéristiques de la force</h3>
+        <ul>
+            <li><strong>Point d'application:</strong> Centre de l'électron</li>
+            <li><strong>Direction:</strong> Droite (proton-électron)</li>
+            <li><strong>Sens:</strong> Vers le proton (attractive) ⬇️</li>
+            <li><strong>Longueur:</strong> 8,2 cm (à l'échelle)</li>
+            <li><strong>Intensité:</strong> F = 8,2 × 10⁻⁸ N</li>
+        </ul>
+    </div>
+
+    <div class="info-box">
+        <h3>💡 Pourquoi attractive ?</h3>
+        <ul>
+            <li>Électron: charge <strong>négative</strong> (−)</li>
+            <li>Proton: charge <strong>positive</strong> (+)</li>
+            <li>Charges opposées → <strong>Attraction</strong> 🧲</li>
+        </ul>
+    </div>
+</div>
+```
+
+</body>
+</html>
